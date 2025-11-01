@@ -7,8 +7,8 @@ Welcome to the uuvr wiki!
 * 5.4.6 - SteamVR is released for Unity (Until SteamVR version 2.6.1, then newer Unity versions are supported only. https://web.archive.org/web/20201204092652/https://assetstore.unity.com/packages/tools/integration/steamvr-plugin-32647)
 * 2018.1
     * UnityEngine.VRModule.dll is in Managed folder shared by game. Before that, namespace isn't named in documentation.
-    * .net46 stable and .net35 legacy. (https://learn.microsoft.com/en-us/visualstudio/gamedev/unity/unity-scripting-upgrade?utm_source=perplexity)
-* 2021.3 - IL2CPP arrives (first time mentioned at https://docs.unity3d.com/2021.3/Documentation/Manual/IL2CPP.html )
+    * Net standard 2.0 (.net46) stable and .net35 legacy. (https://learn.microsoft.com/en-us/visualstudio/gamedev/unity/unity-scripting-upgrade?utm_source=perplexity)
+* 2021.2 - IL2CPP including .net standard 2.1 (für unity similar to .net60). arrived.
 
 
 
