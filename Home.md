@@ -57,10 +57,10 @@ Based on Unity version and backend needs, we will have the following DLLs compil
 ```
 patcher/
 ├─ UUVR
-|  ├─ UUVR.Patcher.dll # Possibility to copy different .dlls for general XR additiona to Unity's Plugins/ folder.
+|  ├─ UUVR.Patcher.dll                     # Possibility to copy different .dlls for general XR additiona to Unity's Plugins/ folder.
 plugins/
 ├─ UUVR
-│  ├─ UUVR.Loader.Mono.dll # Contains general BepInEx plugin logic (different for each backend type)
+│  ├─ UUVR.Loader.Mono.dll                 # Contains general BepInEx plugin logic (different for each backend type)
 │  ├─ UUVR.Loader.IL2CPP.dll
 │  ├─ implementations
 │  │  ├─ UUVR.Implementation.Mono.5.dll    # Unity version + backend specific compilations
