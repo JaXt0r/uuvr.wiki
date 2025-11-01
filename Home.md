@@ -79,7 +79,6 @@ plugins/
 │  ├─ implementations
 │  │  ├─ UUVR.Implementation.Mono.5.dll    # Unity version + backend specific compilations
 │  │  ├─ UUVR.Implementation.Mono.2019.dll
-│  │  ├─ UUVR.Implementation.Mono.2019.dll
 │  │  ├─ UUVR.Implementation.Mono.6.dll
 │  │  ├─ UUVR.Implementation.IL2CPP.6.dll
 │  ├─ tools
@@ -87,4 +86,19 @@ plugins/
 │  │  ├─ UUVR.SteamVR.latest.dll
 │  ├─ game-plugins
 │  │  ├─ UUVR.Rewired.dll                  # Some games might need special handling. Load this logic based on game configuration.    
+```
+
+## Testing strategy
+
+To ensure the different versions of Unity and its backends are tested (at least compile time), loading of libs also changes:
+1. Each major Unity version loads specific stripped Unity-*.dlls
+2. For CI, there will be an additional repository where these .dlls reside
+3. A build-all test script can be leveraged to test it locally too
+
+Example:
+```
+Build UUVR.Implementation.Mono.5.dll -> Use build time dependencies at /lib/Mono/5/*
+UUVR.Implementation.Mono.2019.dll    -> Use build time dependencies at /lib/Mono/2019/*
+UUVR.Implementation.Mono.6.dll       -> Use build time dependencies at /lib/Mono/6/*
+UUVR.Implementation.IL2CPP.6.dll     -> Use build time dependencies at /lib/IL2CPP/6/*
 ```
