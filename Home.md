@@ -63,8 +63,8 @@ plugins/
 │  ├─ UUVR.Loader.Mono.dll # Contains general BepInEx plugin logic (different for each backend type)
 │  ├─ UUVR.Loader.IL2CPP.dll
 │  ├─ implementations
-│  │  ├─ UUVR.Implementation.Mono.5.dll 
-│  │  ├─ UUVR.Implementation.Mono.2019.dll # Unity version + backend specific compilations
+│  │  ├─ UUVR.Implementation.Mono.5.dll    # Unity version + backend specific compilations
+│  │  ├─ UUVR.Implementation.Mono.2019.dll
 │  │  ├─ UUVR.Implementation.Mono.2019.dll
 │  │  ├─ UUVR.Implementation.Mono.6.dll
 │  │  ├─ UUVR.Implementation.IL2CPP.6.dll
