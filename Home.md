@@ -46,8 +46,8 @@ e.g., SteamVR unity package needs to be used in a separate version for Unity 5.x
 
 
 **5. Additional _3rd party frameworks used by a game_, might need special handling**  
-e.g., Rewired input framework ignoring Unity's Input.GetButton() feature and needs special treatment. Selectively load it at runtime and call it's logic.
-
+e.g., Rewired input framework ignoring Unity's Input.GetButton() feature and needs special treatment. Selectively load it at runtime and call it's logic.  
+Why not putting it into UUVR.Implementation: As we always compile against stripped .dlls from actual game directories, we need to ensure, that a person without any game and this plugin can compile and run UUVR on their development environment.
 
 The following dll loading structure will handle each case:
 ```
