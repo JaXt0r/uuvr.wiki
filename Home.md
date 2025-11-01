@@ -16,3 +16,11 @@ Welcome to the uuvr wiki!
 | Version | Game | Status |
 | - | - | - |
 | 5.4.3p3 (Mono) | Yooka-Laylee | First Unity minor version (5.4.x) which supports VR. SteamVR is officially not yet released for it (Starting with 5.4.6). HMD Projection works partially (didn't test in detail). Input system: Rewired (not Input.GetButton()). |
+
+
+## Unity version - special needs
+
+### Unity 5.4.3p3 (Yooka-Laylee)
+* No UnityEngine.VRModule.dll exists so far.
+* Need to compile against stripped UnityEngine.dll from this version.
+* SteamVR version 2.6.1 needed (newer versions are referencing UnityEngine.XR namespace which is included in UnityEngine.VRModule.dll earliest)
