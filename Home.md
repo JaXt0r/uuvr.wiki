@@ -32,25 +32,39 @@ Welcome to the uuvr wiki!
 
 As we want to support a wide range of Unity and versions, we need to enhance our system architecture to keep up with complexity.
 
-This is:
-1. Multiple Unity versions might need different ways on how to set a feature
-2. Unity changed .net version usage over years (.net35, .net47, .net60)
-3. Unity has two backends being used: Mono + IL2CPP
-4. Different Unity versions are compatible with different 3rd party dependencies (e.g., SteamVR unity package)
-5. Additional 3rd party frameworks used by a game, might need special handling (e.g., Rewired)
+**1. Multiple _Unity versions_ might need different ways on how to set a feature or general API calls.**  
+Handled via one Implementation source code base which is separated by #ifdef pragmas for specific needs
+
+**2. Unity changed _.net versions_ over years (.net35, .net47, .net60)**  
+For Mono, we stick with first version (.net35) for il2cpp too (.net60). C# provides backward compatibility and therefore only modern language features or possible improvements are missed (.net48), but it reduces .dll version complexity.
+
+**3. Unity has _two backends_ being used: _Mono + IL2CPP_**  
+As both have general different usage e.g. for a MonoBehavior constructur, we need to compile for both options (Starting from Unity version which supports IL2CPP)
+
+**4. Different Unity versions are compatible with different _3rd party dependencies_**  
+e.g., SteamVR unity package needs to be used in a separate version for Unity 5.x. We therefore need to reference the correct one at build time and load it at runtime.
+
+
+**5. Additional _3rd party frameworks used by a game_, might need special handling**  
+e.g., Rewired input framework ignoring Unity's Input.GetButton() feature and needs special treatment. Selectively load it at runtime and call it's logic.
 
 
 The following dll loading structure will handle each case:
 ```
 /
-├─ UUVR.Patcher/        # Execute pre-runtime logic like copying XR dlls into Unity Plugin folder.
-├─ UUVR.Loader/         # Load implementations based on Unity version and backend
-├─ UUVR.Implementation/ # Implementation of general and Unity specific code.
+├─ UUVR.Patcher/            # Execute pre-runtime logic like copying XR dlls into Unity Plugin folder.
+├─ UUVR.Loader/             # Load implementations based on Unity version and backend
+├─ UUVR.Implementation/     # Implementation of general and Unity specific code. Separated by #ifdef pragmas.
 |  ├─ namespace UUVR.Core
 |  ├─ namespace UUVR.Camera
 |  ├─ namespace UUVR.Input
 |  ├─ namespace UUVR.Util
 |  ├─ ...
+├─ UUVR.SteamVR-2.6.1/      # Some legacy Unity versions need a different SteamVR version
+├─ UUVR.SteamVR-2.8.5/
+├─ UUVR.SteamVR-2.8.5/
+├─ UUVR.Rewired/            # Special handling for some Game specific needs and logic.
+
 ```
 
 Based on Unity version and backend needs, we will have the following DLLs compiled:
@@ -68,7 +82,9 @@ plugins/
 │  │  ├─ UUVR.Implementation.Mono.2019.dll
 │  │  ├─ UUVR.Implementation.Mono.6.dll
 │  │  ├─ UUVR.Implementation.IL2CPP.6.dll
-│  ├─ support
+│  ├─ tools
 │  │  ├─ UUVR.SteamVR.2.6.1.dll            # Unity 5.4-5.6 needs a different SteamVR version.
 │  │  ├─ UUVR.SteamVR.latest.dll
+│  ├─ game-plugins
+│  │  ├─ UUVR.Rewired.dll                  # Some games might need special handling. Load this logic based on game configuration.    
 ```
