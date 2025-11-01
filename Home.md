@@ -69,6 +69,6 @@ plugins/
 │  │  ├─ UUVR.Implementation.Mono.6.dll
 │  │  ├─ UUVR.Implementation.IL2CPP.6.dll
 │  ├─ support
-│  │  ├─ UUVR.SteamVR.2.6.1.dll # Unity 5.4-5.6 needs a different SteamVR version.
+│  │  ├─ UUVR.SteamVR.2.6.1.dll            # Unity 5.4-5.6 needs a different SteamVR version.
 │  │  ├─ UUVR.SteamVR.latest.dll
 ```
