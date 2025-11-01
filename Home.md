@@ -46,23 +46,29 @@ The following dll loading structure will handle each case:
 ├─ UUVR.Patcher/        # Execute pre-runtime logic like copying XR dlls into Unity Plugin folder.
 ├─ UUVR.Loader/         # Load implementations based on Unity version and backend
 ├─ UUVR.Implementation/ # Implementation of general and Unity specific code.
+|  ├─ namespace UUVR.Core
+|  ├─ namespace UUVR.Camera
+|  ├─ namespace UUVR.Input
+|  ├─ namespace UUVR.Util
+|  ├─ ...
 ```
 
 Based on Unity version and backend needs, we will have the following DLLs compiled:
 ```
 patcher/
 ├─ UUVR
-|  ├─ UUVR.Patcher.dll
+|  ├─ UUVR.Patcher.dll # Possibility to copy different .dlls for general XR additiona to Unity's Plugins/ folder.
 plugins/
 ├─ UUVR
-│  ├─ UUVR.Loader.Mono.dll
+│  ├─ UUVR.Loader.Mono.dll # Contains general BepInEx plugin logic (different for each backend type)
 │  ├─ UUVR.Loader.IL2CPP.dll
 │  ├─ implementations
-│  │  ├─ UUVR.Implementation.Mono.2019.dll
+│  │  ├─ UUVR.Implementation.Mono.5.dll 
+│  │  ├─ UUVR.Implementation.Mono.2019.dll # Unity version + backend specific compilations
 │  │  ├─ UUVR.Implementation.Mono.2019.dll
 │  │  ├─ UUVR.Implementation.Mono.6.dll
 │  │  ├─ UUVR.Implementation.IL2CPP.6.dll
 │  ├─ support
-│  │  ├─ UUVR.SteamVR.2.6.1.dll
+│  │  ├─ UUVR.SteamVR.2.6.1.dll # Unity 5.4-5.6 needs a different SteamVR version.
 │  │  ├─ UUVR.SteamVR.latest.dll
 ```
