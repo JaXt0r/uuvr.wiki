@@ -24,3 +24,42 @@ Welcome to the uuvr wiki!
 * No UnityEngine.VRModule.dll exists so far.
 * Need to compile against stripped UnityEngine.dll from this version.
 * SteamVR version 2.6.1 needed (newer versions are referencing UnityEngine.XR namespace which is included in UnityEngine.VRModule.dll earliest)
+
+
+
+
+# System architecture
+
+As we want to support a wide range of Unity and versions, we need to enhance our system architecture to keep up with complexity.
+
+This is:
+1. Multiple Unity versions might need different ways on how to set a feature
+2. Unity changed .net version usage over years (.net35, .net47, .net60)
+3. Unity has two backends being used: Mono + IL2CPP
+4. Different Unity versions are compatible with different 3rd party dependencies (e.g., SteamVR unity package)
+5. Additional 3rd party frameworks used by a game, might need special handling (e.g., Rewired)
+
+
+The following dll loading structure will handle each case:
+```
+/
+├─ UUVR.Patcher/        # Execute pre-runtime logic like copying XR dlls into Unity Plugin folder.
+├─ UUVR.Loader/         # Load implementations based on Unity version and backend
+├─ UUVR.Implementation/ # Implementation of general and Unity specific code.
+```
+
+Based on Unity version and backend needs, we will have the following DLLs compiled:
+patcher/
+├─ UUVR
+|  ├─ UUVR.Patcher.dll
+plugins/
+├─ UUVR
+│  ├─ UUVR.Loader.Mono.dll
+│  ├─ UUVR.Loader.IL2CPP.dll
+│  ├─ implementations
+│  │  ├─ UUVR.Implementation.Mono.2019.dll
+│  │  ├─ UUVR.Implementation.Mono.2019.dll
+│  │  ├─ UUVR.Implementation.Mono.6.dll
+│  │  ├─ UUVR.Implementation.IL2CPP.6.dll
+│  ├─ support
+│  │  ├─ UUVR.SteamVR.2.6.1.dll
