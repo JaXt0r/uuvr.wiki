@@ -49,6 +49,7 @@ The following dll loading structure will handle each case:
 ```
 
 Based on Unity version and backend needs, we will have the following DLLs compiled:
+```
 patcher/
 ├─ UUVR
 |  ├─ UUVR.Patcher.dll
@@ -64,3 +65,4 @@ plugins/
 │  ├─ support
 │  │  ├─ UUVR.SteamVR.2.6.1.dll
 │  │  ├─ UUVR.SteamVR.latest.dll
+```
