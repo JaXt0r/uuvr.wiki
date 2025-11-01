@@ -63,3 +63,4 @@ plugins/
 │  │  ├─ UUVR.Implementation.IL2CPP.6.dll
 │  ├─ support
 │  │  ├─ UUVR.SteamVR.2.6.1.dll
+│  │  ├─ UUVR.SteamVR.latest.dll
