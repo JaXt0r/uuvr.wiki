@@ -73,16 +73,16 @@ Based on Unity version and backend needs, we will have the following DLLs compil
 ```
 patcher/
 ├─ UUVR
-|  ├─ UUVR.Patcher.dll                     # Possibility to copy different .dlls for general XR additiona to Unity's Plugins/ folder.
+|  ├─ UUVR.Patcher.dll                     # Possibility to copy different .dlls for general XR additional to Unity's Plugins/ folder.
 plugins/
 ├─ UUVR
-│  ├─ UUVR.Loader.Mono.dll                 # Contains general BepInEx plugin logic (different for each backend type)
-│  ├─ UUVR.Loader.IL2CPP.dll
-│  ├─ implementations
-│  │  ├─ UUVR.Implementation.Mono.5.dll    # Unity version + backend specific compilations
-│  │  ├─ UUVR.Implementation.Mono.2019.dll
-│  │  ├─ UUVR.Implementation.Mono.6.dll
-│  │  ├─ UUVR.Implementation.IL2CPP.6.dll
+│  ├─ UUVR.Loader.Mono.543p3.dll                 # Contains general BepInEx plugin logic (different for each backend type)
+│  ├─ UUVR.Loader.IL2CPP.xyz.dll
+│  ├─ implementation
+│  │  ├─ UUVR.Mono.543p3.dll    # Unity version + backend specific compilations
+│  │  ├─ UUVR.Mono.2019xx.dll
+│  │  ├─ UUVR.Mono.6xx.dll
+│  │  ├─ UUVR.IL2CPP.6xx.dll
 │  ├─ tools
 │  │  ├─ UUVR.SteamVR.2.6.1.dll            # Unity 5.4-5.6 needs a different SteamVR version.
 │  │  ├─ UUVR.SteamVR.latest.dll
@@ -99,8 +99,8 @@ To ensure the different versions of Unity and its backends are tested (at least 
 
 Example:
 ```
-Build UUVR.Implementation.Mono.5.dll -> Use build time dependencies at /lib/Mono/5/*
-UUVR.Implementation.Mono.2019.dll    -> Use build time dependencies at /lib/Mono/2019/*
-UUVR.Implementation.Mono.6.dll       -> Use build time dependencies at /lib/Mono/6/*
-UUVR.Implementation.IL2CPP.6.dll     -> Use build time dependencies at /lib/IL2CPP/6/*
+Build UUVR.Mono.5.dll -> Use build time dependencies at /lib/Mono/5/*
+UUVR.Mono.2019.dll    -> Use build time dependencies at /lib/Mono/2019/*
+UUVR.Mono.6.dll       -> Use build time dependencies at /lib/Mono/6/*
+UUVR.IL2CPP.6.dll     -> Use build time dependencies at /lib/IL2CPP/6/*
 ```
