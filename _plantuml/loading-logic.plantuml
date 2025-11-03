@@ -1,0 +1,59 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 11
+skinparam arrowThickness 2
+skinparam packageStyle rectangle
+
+title DLL Loading Logic
+
+package "Loader DLLs" {
+  [UUVR.Loader.Mono.NET35.dll] as LoaderNET35
+  [UUVR.Loader.Mono.NET48.dll] as LoaderNET48
+  [UUVR.Loader.IL2CPP.NET60.dll] as LoaderIL2CPP
+}
+
+package "Unity Version-Specific DLLs" {
+  package "Mono Backend" {
+    [UUVR.Mono.5.4.3p3.dll] as Mono543
+    [UUVR.Mono.a.b.c.dll] as MonoABC
+    [UUVR.Mono.x.y.z.dll] as MonoXYZ
+  }
+  
+  package "IL2CPP Backend" {
+    [UUVR.IL2CPP.x.y.z.dll] as IL2CPPXYZ
+    [UUVR.IL2CPP.a.b.c.dll] as IL2CPPABC
+  }
+}
+
+node "Selection Criteria" as Criteria {
+  note as N1
+    **Runtime Detection:**
+    • .NET Version (3.5 / 4.8 / 6.0)
+    • Backend Type (Mono / IL2CPP)
+    • Unity Version (best match)
+  end note
+}
+
+Criteria -down-> LoaderNET35 : .NET 3.5\n+ Mono
+Criteria -down-> LoaderNET48 : .NET 4.8\n+ Mono
+Criteria -down-> LoaderIL2CPP : .NET 6.0\n+ IL2CPP
+
+LoaderNET35 -down-> Mono543 : Unity 5.4.3p3
+LoaderNET35 -down-> MonoABC : Unity a.b.c
+LoaderNET35 -down-> MonoXYZ : Unity x.y.z
+
+LoaderNET48 -down-> MonoABC : Unity a.b.c
+LoaderNET48 -down-> MonoXYZ : Unity x.y.z
+
+LoaderIL2CPP -down-> IL2CPPXYZ : Unity x.y.z
+LoaderIL2CPP -down-> IL2CPPABC : Unity a.b.c
+
+legend right
+  |= Stage |= Action |
+  | 1 | Detect .NET version & Backend |
+  | 2 | Select appropriate Loader DLL |
+  | 3 | Load best-fitting Unity version DLL |
+endlegend
+
+@enduml

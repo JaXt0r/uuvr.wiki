@@ -76,10 +76,10 @@ patcher/
 |  ├─ UUVR.Patcher.dll                     # Possibility to copy different .dlls for general XR additional to Unity's Plugins/ folder.
 plugins/
 ├─ UUVR
-│  ├─ UUVR.Loader.Mono.543p3.dll                 # Contains general BepInEx plugin logic (different for each backend type)
-│  ├─ UUVR.Loader.IL2CPP.xyz.dll
+│  ├─ UUVR.Loader.Mono.NET35.dll           # Contains general BepInEx plugin logic (different for each backend type)
+│  ├─ UUVR.Loader.IL2CPP.NET60.dll
 │  ├─ implementation
-│  │  ├─ UUVR.Mono.543p3.dll    # Unity version + backend specific compilations
+│  │  ├─ UUVR.Mono.543p3.dll               # Unity version + backend specific compilations
 │  │  ├─ UUVR.Mono.2019xx.dll
 │  │  ├─ UUVR.Mono.6xx.dll
 │  │  ├─ UUVR.IL2CPP.6xx.dll
@@ -89,6 +89,9 @@ plugins/
 │  ├─ game-plugins
 │  │  ├─ UUVR.Rewired.dll                  # Some games might need special handling. Load this logic based on game configuration.    
 ```
+
+![Loading](https://raw.githubusercontent.com/wiki/jaxt0r/uuvr/_plantuml/loading-logic.png)
+
 
 ## Testing strategy
 
