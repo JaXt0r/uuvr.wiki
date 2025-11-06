@@ -9,6 +9,7 @@ Welcome to the uuvr wiki!
     * UnityEngine.VRModule.dll is in Managed folder shared by game. Before that, namespace isn't named in documentation.
     * Net standard 2.0 (.net46) stable and .net35 legacy. (https://learn.microsoft.com/en-us/visualstudio/gamedev/unity/unity-scripting-upgrade?utm_source=perplexity)
 * 2021.2 - IL2CPP including .net standard 2.1 (für unity similar to .net60). arrived.
+* Feedback from another VR modder: Unity is not changing that much with each versions. The only major changes are pre or post 2020 with how unity handles VR support, and the different render pipelines urp, hdrp for post 2020 games. Other than that you should be good.
 
 
 
