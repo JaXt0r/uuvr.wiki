@@ -30,7 +30,9 @@ Welcome to the uuvr wiki!
 
 
 
-# System architecture
+# Legacy System architecture
+>[!NOTE]
+> Challenging my idea at the Flat2VR Discord Server showed me, that I thought too complex and the general legacy-modern approach is sufficient. Skipping this Loader idea for now.
 
 As we want to support a wide range of Unity and versions, we need to enhance our system architecture to keep up with complexity.
 
