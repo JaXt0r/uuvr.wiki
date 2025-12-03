@@ -19,6 +19,7 @@ Welcome to the uuvr wiki!
 | Version | Game | Status |
 | - | - | - |
 | 5.4.3p3 (Mono) | Yooka-Laylee | First Unity minor version (5.4.x) which supports VR. SteamVR is officially not yet released for it (Starting with 5.4.6). HMD Projection works partially (didn't test in detail). Input system: Rewired (not Input.GetButton()). |
+| 2020.3.9f1 (Mono) | I Am Fish | HDRP, redirecting Canvas in main menu not working... |
 
 
 ## Unity version - special needs
